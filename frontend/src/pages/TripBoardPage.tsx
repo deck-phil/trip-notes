@@ -757,6 +757,30 @@ export default function TripBoardPage() {
     },
   });
 
+  const deletePanelMutation = useMutation({
+    mutationFn: (module: ModuleInstance) => {
+      switch (module.type) {
+        case "grocery":
+          return api.deleteGroceryList(requiredTripId, (module.props as { groceryListId: number }).groceryListId);
+        case "personal":
+          return api.deletePersonalList(requiredTripId, (module.props as { personalListId: number }).personalListId);
+        case "note":
+          return api.deleteNote(requiredTripId, (module.props as { noteId: number }).noteId);
+        default:
+          return Promise.reject(new Error("This panel can't be deleted"));
+      }
+    },
+    onSuccess: async () => {
+      closeModuleInspector();
+      await queryClient.invalidateQueries({ queryKey: ["trip", requiredTripId] });
+    },
+  });
+
+  function handleDeleteModule() {
+    if (!inspectorModule) return;
+    deletePanelMutation.mutate(inspectorModule);
+  }
+
   function handleInspectorSaveAndClose() {
     if (
       !inspectorTarget ||
@@ -938,6 +962,8 @@ export default function TripBoardPage() {
               ? (patch) => updateModuleSettings(inspectorModule.id, patch)
               : undefined
           }
+          onDelete={inspectorTarget.kind === "module" ? handleDeleteModule : undefined}
+          isDeleting={deletePanelMutation.isPending}
           onClose={
             inspectorTarget.kind === "module"
               ? handleInspectorSaveAndClose

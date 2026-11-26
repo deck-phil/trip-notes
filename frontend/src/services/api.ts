@@ -134,11 +134,7 @@ export const api = {
   getNote: (tripId: string, noteId: number) =>
     request<TripNote>(`${API_BASE}/trips/${tripId}/notes/${noteId}/`),
 
-  updateNote: (
-    tripId: string,
-    noteId: number,
-    data: Partial<TripNote>,
-  ) =>
+  updateNote: (tripId: string, noteId: number, data: Partial<TripNote>) =>
     request<TripNote>(`${API_BASE}/trips/${tripId}/notes/${noteId}/`, {
       method: "PATCH",
       body: JSON.stringify(data),
@@ -160,6 +156,20 @@ export const api = {
     request<TripNote>(`${API_BASE}/trips/${tripId}/notes/`, {
       method: "POST",
       body: JSON.stringify(data),
+    }),
+  deleteGroceryList: (tripId: string, id: number) =>
+    request<void>(`${API_BASE}/trips/${tripId}/groceries/${id}/`, {
+      method: "DELETE",
+    }),
+
+  deletePersonalList: (tripId: string, id: number) =>
+    request<void>(`${API_BASE}/trips/${tripId}/personal-lists/${id}/`, {
+      method: "DELETE",
+    }),
+
+  deleteNote: (tripId: string, id: number) =>
+    request<void>(`${API_BASE}/trips/${tripId}/notes/${id}/`, {
+      method: "DELETE",
     }),
 
   getWeather: (tripId: string) =>

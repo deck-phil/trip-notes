@@ -11,6 +11,8 @@ import type {
 } from "../../types/inspectorTypes";
 import type { Trip } from "../../types/trip.ts";
 
+const DELETABLE = ["grocery", "personal", "note"] as const;
+
 type Props = {
   target: InspectorTarget;
   trip: Trip;
@@ -21,6 +23,8 @@ type Props = {
   tripSettings: TripSettings;
   onTripSettingsChange: (patch: Partial<TripSettings>) => void;
   onChange?: (patch: Partial<ModuleSettings>) => void;
+  onDelete?: () => void;
+  isDeleting?: boolean;
   onClose: () => void;
 };
 
@@ -62,6 +66,8 @@ export default function InspectorPanel({
   tripSettings,
   onTripSettingsChange,
   onChange,
+  onDelete,
+  isDeleting,
   onClose,
 }: Props) {
   const panelStyle = {
@@ -112,12 +118,26 @@ export default function InspectorPanel({
               settings={settings}
               onChange={onChange ?? (() => {})}
             />
-
-            {module.type === "grocery" ? (
-              <GroceryPanelSettings
-                settings={settings}
-                onChange={onChange ?? (() => {})}
-              />
+            {onDelete &&
+            (DELETABLE as readonly string[]).includes(module.type) ? (
+              <section className="board-inspector__danger">
+                <button
+                  type="button"
+                  className="board-inspector__delete"
+                  disabled={isDeleting}
+                  onClick={() => {
+                    if (
+                      window.confirm(
+                        `Delete "${settings.title ?? module.title}"? This removes all its items.`,
+                      )
+                    ) {
+                      onDelete();
+                    }
+                  }}
+                >
+                  {isDeleting ? "Deleting…" : "Delete panel"}
+                </button>
+              </section>
             ) : null}
           </>
         ) : null}
