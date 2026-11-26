@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { api } from "../services/api";
 import type { TripNote } from "../types/trip";
+import {linkify} from "../utils/linkify.tsx";
 
 type Props = {
   tripId: string;
@@ -99,7 +100,7 @@ export default function NotesPanel({
 
   return (
     <div className="note-card">
-      <p className="note-body">{note.body}</p>
+      <p className="note-body">{linkify(note.body ?? "")}</p>
     </div>
   );
 }
