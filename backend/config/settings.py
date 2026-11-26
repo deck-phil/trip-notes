@@ -13,6 +13,8 @@ DEBUG = os.environ.get("DEBUG", "False") == "True"
 ALLOWED_HOSTS = [
     "localhost",
     "127.0.0.1",
+    "tripnotes.dev",
+    "www.tripnotes.dev",
     os.environ.get("RENDER_EXTERNAL_HOSTNAME", ""),
 ]
 
@@ -44,6 +46,7 @@ CORS_ALLOWED_ORIGINS = [
     "http://localhost:5173",
     "http://127.0.0.1:5173",
     "https://trip-notes-yv44.onrender.com",
+    "https://tripnotes.dev",
 ]
 
 CORS_URLS_REGEX = r"^/api/.*$"
@@ -53,6 +56,7 @@ CSRF_TRUSTED_ORIGINS = [
     "http://localhost:5173",
     "http://127.0.0.1:5173",
     "https://trip-notes-yv44.onrender.com",
+    "https://tripnotes.dev",
 ]
 
 ROOT_URLCONF = 'config.urls'
