@@ -375,7 +375,13 @@ export default function TripBoardPage() {
         );
 
       case "weather":
-        return <WeatherPanel tripId={requiredTripId} startDate={trip.start_date} endDate={trip.end_date} />;
+        return (
+          <WeatherPanel
+            tripId={requiredTripId}
+            startDate={trip.start_date}
+            endDate={trip.end_date}
+          />
+        );
 
       case "map":
         return <TripMapPanel trip={trip} />;
@@ -797,26 +803,31 @@ export default function TripBoardPage() {
     : null;
 
   async function handleAddPanel(type: CreatableModuleType) {
+    if (isCreatingPanel) return;
     setIsCreatingPanel(true);
 
     try {
-      if (type === "grocery") {
-        return;
-        // await api.createGroceryList(requiredTripId, {
-        //   title: "New Grocery List",
-        // });
-      }
-
-      if (type === "personal") {
-        return;
-        // await api.createPersonalList(requiredTripId, {
-        //   title: "New Personal List",
-        // });
+      switch (type) {
+        case "grocery":
+          await api.createGroceryList(requiredTripId, {
+            title: "New Grocery List",
+          });
+          break;
+        case "personal":
+          await api.createPersonalList(requiredTripId, {
+            title: "New Personal List",
+          });
+          break;
+        case "note":
+          await api.createNote(requiredTripId, { title: "New Note" });
+          break;
       }
 
       await queryClient.invalidateQueries({
         queryKey: ["trip", requiredTripId],
       });
+    } catch (err) {
+      console.error("Failed to add panel", err);
     } finally {
       setIsCreatingPanel(false);
     }
@@ -856,7 +867,9 @@ export default function TripBoardPage() {
 
                   const isEditing = isModuleEditing(module.id);
                   const canEditModule =
-                    canManageBoard && (trip.is_organizer || module.created_by === currentUser?.id);
+                    canManageBoard &&
+                    (trip.is_organizer ||
+                      module.created_by === currentUser?.id);
 
                   return (
                     <BoardModuleCard
@@ -906,7 +919,7 @@ export default function TripBoardPage() {
         />
       ) : null}
 
-      {canManageBoard  && shouldRenderInspector && inspectorTarget ? (
+      {canManageBoard && shouldRenderInspector && inspectorTarget ? (
         <InspectorPanel
           target={inspectorTarget}
           trip={trip}

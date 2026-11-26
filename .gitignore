@@ -23,6 +23,13 @@ dist-ssr
 *.sln
 *.sw?
 
+# Python / Django
+__pycache__/
+*.py[cod]
+.venv/
+.env
+/backend/staticfiles/
+db.sqlite3
 ./backend/.idea/
 *.pyc
 *.pyo

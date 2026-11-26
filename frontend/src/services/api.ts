@@ -144,6 +144,24 @@ export const api = {
       body: JSON.stringify(data),
     }),
 
+  createGroceryList: (tripId: string, data: Partial<GroceryList> = {}) =>
+    request<GroceryList>(`${API_BASE}/trips/${tripId}/groceries/`, {
+      method: "POST",
+      body: JSON.stringify(data),
+    }),
+
+  createPersonalList: (tripId: string, data: Partial<PersonalList> = {}) =>
+    request<PersonalList>(`${API_BASE}/trips/${tripId}/personal-lists/`, {
+      method: "POST",
+      body: JSON.stringify(data),
+    }),
+
+  createNote: (tripId: string, data: Partial<TripNote> = {}) =>
+    request<TripNote>(`${API_BASE}/trips/${tripId}/notes/`, {
+      method: "POST",
+      body: JSON.stringify(data),
+    }),
+
   getWeather: (tripId: string) =>
     request<TripWeather>(`${API_BASE}/trips/${tripId}/weather/`),
 };

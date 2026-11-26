@@ -210,7 +210,7 @@ class TripNote(models.Model):
         related_name="notes",
     )
     title = models.CharField(max_length=200)
-    body = models.TextField()
+    body = models.TextField(blank=True, default="")
     panel_color = models.CharField(
         max_length=20,
         choices=PanelColor,

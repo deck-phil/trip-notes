@@ -1,6 +1,7 @@
 import requests
 from django.contrib.auth import logout, login, authenticate
 from django.middleware.csrf import get_token
+from django.shortcuts import get_object_or_404
 from django.utils.decorators import method_decorator
 from django.views.decorators.csrf import ensure_csrf_cookie
 from rest_framework import generics, permissions, views, response, status
@@ -22,6 +23,7 @@ class CsrfTokenView(views.APIView):
         res = response.Response({"csrfToken": token})
         res["X-CSRFToken"] = token
         return res
+
 
 class LoginView(views.APIView):
     permission_classes = [permissions.AllowAny]
@@ -147,6 +149,7 @@ class TripGroceryItemCreateView(generics.CreateAPIView):
             added_by=self.request.user,
         )
 
+
 class TripGroceryItemDetailView(generics.RetrieveUpdateDestroyAPIView):
     serializer_class = GroceryItemSerializer
     permission_classes = [permissions.AllowAny, TripAccessPermission]
@@ -261,3 +264,26 @@ class TripWeatherView(views.APIView):
 
         serializer = TripWeatherSerializer(weather_data)
         return response.Response(serializer.data)
+
+
+
+class TripChildCreateView(generics.CreateAPIView):
+    permission_classes = [permissions.AllowAny, TripAccessPermission]
+
+    def get_trip(self):
+        return get_object_or_404(Trip, pk=self.kwargs["trip_id"])
+
+    def perform_create(self, serializer):
+        serializer.save(trip=self.get_trip(), created_by=self.request.user)
+
+
+class TripGroceryListCreateView(TripChildCreateView):
+    serializer_class = GroceryListSerializer
+
+
+class TripPersonalListCreateView(TripChildCreateView):
+    serializer_class = PersonalListSerializer
+
+
+class TripNoteCreateView(TripChildCreateView):
+    serializer_class = NoteSerializer

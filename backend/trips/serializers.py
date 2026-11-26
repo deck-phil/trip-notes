@@ -142,7 +142,7 @@ class GroceryListSerializer(serializers.ModelSerializer):
             "created_at",
             "items",
         ]
-        read_only_fields = ["id", "created_at"]
+        read_only_fields = ["id", "created_at", "updated_at", "trip", "created_by"]
 
 
 class NoteSerializer(serializers.ModelSerializer):
@@ -158,7 +158,7 @@ class NoteSerializer(serializers.ModelSerializer):
             "trip",
             "created_by",
         ]
-        read_only_fields = ["id", "created_at", "updated_at"]
+        read_only_fields = ["id", "created_at", "updated_at", "trip", "created_by"]
 
 
 class PersonalItemSerializer(serializers.ModelSerializer):
@@ -188,7 +188,7 @@ class PersonalListSerializer(serializers.ModelSerializer):
             "created_at",
             "items",
         ]
-        read_only_fields = ["id", "created_at"]
+        read_only_fields = ["id", "created_at", "updated_at", "trip", "created_by"]
 
 
 class WeatherCurrentSerializer(serializers.Serializer):

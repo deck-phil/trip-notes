@@ -3,7 +3,7 @@ from django.urls import path
 from .api_views import TripListView, TripDetailView, TripGroceryListDetailView, \
     TripWeatherView, LoginView, LogoutView, CurrentUserView, CsrfTokenView, TripNoteDetailView, \
     TripPersonalListDetailView, TripGroceryItemCreateView, TripGroceryItemDetailView, TripPersonalItemCreateView, \
-    TripPersonalItemDetailView
+    TripPersonalItemDetailView, TripGroceryListCreateView, TripPersonalListCreateView, TripNoteCreateView
 
 urlpatterns = [
     path("auth/csrf/", CsrfTokenView.as_view(), name="api-csrf"),
@@ -21,4 +21,7 @@ urlpatterns = [
     path("trips/<uuid:trip_id>/personal-lists/<int:personal_list_id>/items/", TripPersonalItemCreateView.as_view(),name="trip-personal-item-create",),
     path("trips/<uuid:trip_id>/personal-lists/<int:personal_list_id>/items/<int:item_id>/", TripPersonalItemDetailView.as_view(), name="trip-personal-item-detail"),
     path("trips/<uuid:trip_id>/weather/", TripWeatherView.as_view(), name="trip-weather"),
+    path("trips/<uuid:trip_id>/groceries/", TripGroceryListCreateView.as_view(), name="trip-grocery-list-create"),
+    path("trips/<uuid:trip_id>/personal-lists/", TripPersonalListCreateView.as_view(), name="trip-personal-list-create"),
+    path("trips/<uuid:trip_id>/notes/", TripNoteCreateView.as_view(), name="trip-note-create"),
 ]
