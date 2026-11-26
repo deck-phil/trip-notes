@@ -1,6 +1,5 @@
 import type { CSSProperties } from "react";
 import SharedPanelSettings from "./inspector/SharedPanelSettings";
-import GroceryPanelSettings from "./inspector/GroceryPanelSettings";
 import TripSettingsPanel, {
   type TripSettings,
 } from "./inspector/TripSettingsPanel";
